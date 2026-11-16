@@ -199,5 +199,6 @@
   "線性": "Linear",
   "查表": "Lookup",
   "節點": "Nodes",
-  "點一下放到畫面中間，或直接拖到畫布上。": "Click to place in the center, or drag onto the canvas."
+  "點一下放到畫面中間，或直接拖到畫布上。": "Click to place in the center, or drag onto the canvas.",
+  "拖曳彎成曲線，雙擊拉直": "Drag to curve, double-click to straighten"
 }

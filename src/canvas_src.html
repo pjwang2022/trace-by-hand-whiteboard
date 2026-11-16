@@ -263,6 +263,8 @@ body{display:block;background:var(--canvas);font-size:13px}
 .hd{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff;border:1.5px solid var(--active);border-radius:2px;z-index:8;touch-action:none}
 .hd.end{border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px}
 .hd:hover{background:var(--active)}
+.hd.mid{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border-style:dashed;opacity:.75}
+.hd.mid.on{border-style:solid;opacity:1}
 svg.sl{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 svg.sl .stroke,svg.sl polyline.stroke{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 svg.sl .shit{stroke:transparent!important;stroke-width:14;fill:none;pointer-events:stroke;cursor:pointer}
@@ -578,11 +580,13 @@ function shapeSvg(st){ // 回傳一段 SVG（不含外層 g）
   var fillV=st.f?' style="fill:var(--sw'+st.f+')"':'', hitV=st.f?' style="pointer-events:all"':'';
   if(st.t==='rect'){var x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]),r='x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4"';return {hit:'<rect class="shit" '+r+hitV+'/>',vis:'<rect class="svis" '+r+fillV+'/>'};}
   if(st.t==='ellipse'){var e='cx="'+((a[0]+b[0])/2)+'" cy="'+((a[1]+b[1])/2)+'" rx="'+(Math.abs(b[0]-a[0])/2)+'" ry="'+(Math.abs(b[1]-a[1])/2)+'"';return {hit:'<ellipse class="shit" '+e+hitV+'/>',vis:'<ellipse class="svis" '+e+fillV+'/>'};}
-  var ln='x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"', head='';
-  if(st.t==='arrow'){var ang=Math.atan2(b[1]-a[1],b[0]-a[0]), L=13, W=0.42;
+  b=p[1]; var cp=curveCtl(st), ln=cp?'d="M'+a[0]+','+a[1]+' Q'+cp[0]+','+cp[1]+' '+b[0]+','+b[1]+'"':'x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"', tag=cp?'path':'line', head='';
+  if(st.t==='arrow'){var o=cp||a, ang=Math.atan2(b[1]-o[1],b[0]-o[0]), L=13, W=0.42;
     head='<polygon class="ahead" style="fill:currentColor" points="'+b[0]+','+b[1]+' '+(b[0]-L*Math.cos(ang-W))+','+(b[1]-L*Math.sin(ang-W))+' '+(b[0]-L*Math.cos(ang+W))+','+(b[1]-L*Math.sin(ang+W))+'"/>';}
-  return {hit:'<line class="shit" '+ln+'/>',vis:'<line class="svis" '+ln+'/>'+head};
+  return {hit:'<'+tag+' class="shit" '+ln+'/>',vis:'<'+tag+' class="svis" '+ln+'/>'+head};
 }
+// 直線、箭頭的 p[2] 是曲線經過的中點；換算成二次貝茲的控制點
+function curveCtl(st){var p=st.p;if(p.length<3||(st.t!=='line'&&st.t!=='arrow'))return null;return [2*p[2][0]-(p[0][0]+p[1][0])/2,2*p[2][1]-(p[0][1]+p[1][1])/2];}
 function strokeHtml(st,i){var g=shapeSvg(st),c=COLORS[st.c||0];return '<g class="stroke'+(mstk.indexOf(i)>=0?' msel':'')+'" data-s="'+i+'" style="color:'+c+';stroke:'+c+'">'+g.hit+g.vis+'</g>';}
 function renderStrokes(){
   $('strokes').innerHTML=''; // 清掉畫到一半的預覽
@@ -615,10 +619,11 @@ function reorder(mode){
   toast({front:_T('移到最上層'),back:_T('移到最下層'),fwd:_T('往上一層'),bwd:_T('往下一層')}[mode]);
 }
 function shapePts(st){ // 外框上的點（橡皮擦用）
-  var p=st.p; if(!st.t) return p; var a=p[0], b=p[p.length-1];
+  var p=st.p; if(!st.t) return p; var a=p[0], b=p[1];
   if(st.t==='rect') return [[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]],[a[0],a[1]]];
   if(st.t==='ellipse'){var cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,rx=Math.abs(b[0]-a[0])/2,ry=Math.abs(b[1]-a[1])/2,o=[];for(var k=0;k<=36;k++){var t=k/36*Math.PI*2;o.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)]);}return o;}
-  return [a,b];
+  b=p[1]; var cp=curveCtl(st); if(!cp) return [a,b];
+  var o=[];for(var k=0;k<=24;k++){var t=k/24,u=1-t;o.push([u*u*a[0]+2*u*t*cp[0]+t*t*b[0],u*u*a[1]+2*u*t*cp[1]+t*t*b[1]]);}return o;
 }
 
 /* ---------- 樹、串列的小幫手 ---------- */
@@ -728,6 +733,8 @@ function renderHandles(){
   var st=B.strokes[mstk[0]], sx=function(x){return view.x+x*view.z;}, sy=function(y){return view.y+y*view.z;}, h='';
   if(st.t==='line'||st.t==='arrow'){
     st.p.slice(0,2).forEach(function(q,k){h+='<div class="hd end" data-h="p'+k+'" style="left:'+sx(q[0])+'px;top:'+sy(q[1])+'px;cursor:move"></div>';});
+    var m=st.p[2]||[(st.p[0][0]+st.p[1][0])/2,(st.p[0][1]+st.p[1][1])/2];
+    h+='<div class="hd mid'+(st.p[2]?' on':'')+'" data-h="pm" title="'+_T('拖曳彎成曲線，雙擊拉直')+'" style="left:'+sx(m[0])+'px;top:'+sy(m[1])+'px;cursor:move"></div>';
   }else{
     var b=stBox(st), L=sx(b.x1), T=sy(b.y1), W=(b.x2-b.x1)*view.z, Hh=(b.y2-b.y1)*view.z;
     h+='<div class="hbox" style="left:'+L+'px;top:'+T+'px;width:'+W+'px;height:'+Hh+'px"></div>';
@@ -736,18 +743,27 @@ function renderHandles(){
   H.innerHTML=h;
 }
 (function(){
-  var H=$('hdl'), rs=null;
+  var H=$('hdl'), rs=null, midTap=0;
   H.addEventListener('pointerdown',function(e){
     var hd=e.target.closest('.hd'); if(!hd) return; e.preventDefault(); e.stopPropagation();
-    var i=mstk[0], st=B.strokes[i]; rs={i:i,h:hd.dataset.h,orig:clone(st.p),box:stBox(st)};
+    var i=mstk[0], st=B.strokes[i];
+    if(hd.dataset.h==='pm'){var now=Date.now(), dbl=now-midTap<400; midTap=now;
+      if(dbl&&st.p.length>2){st.p.length=2; renderStrokes(); commit(); renderHandles(); placeToolbar(); drawMini(); return;}} // 雙擊中點：拉回直線
+    rs={i:i,h:hd.dataset.h,orig:clone(st.p),box:stBox(st)};
     window.addEventListener('pointermove',onMove); window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
   });
+
   function onMove(e){
     if(!rs) return; var st=B.strokes[rs.i], w=toWorld(e.clientX,e.clientY), x=Math.round(w.x), y=Math.round(w.y);
     if(rs.h==='p0'||rs.h==='p1'){ // 直線、箭頭：拖端點
       var k=rs.h==='p0'?0:1, o=rs.orig[1-k];
       if(e.shiftKey){var ang=Math.round(Math.atan2(y-o[1],x-o[0])/(Math.PI/4))*(Math.PI/4),Ln=Math.hypot(x-o[0],y-o[1]);x=Math.round(o[0]+Ln*Math.cos(ang));y=Math.round(o[1]+Ln*Math.sin(ang));}
       st.p=rs.orig.map(function(q){return q.slice();}); st.p[k]=[x,y];
+      if(st.p[2]) st.p[2]=[Math.round(rs.orig[2][0]+(x-rs.orig[k][0])/2),Math.round(rs.orig[2][1]+(y-rs.orig[k][1])/2)]; // 曲線跟著端點走一半，彎度不變
+    }else if(rs.h==='pm'){ // 直線、箭頭：拖中點彎成曲線
+      var a=rs.orig[0], b=rs.orig[1];
+      st.p=[a.slice(),b.slice(),[x,y]];
+      if(segDist(x,y,a[0],a[1],b[0],b[1])<4/view.z) st.p.length=2; // 拖回直線上就吸回直線
     }else{ // 矩形、圓形、手繪：拖外框
       var b=rs.box, d=HANDLES[rs.h], nx1=b.x1,ny1=b.y1,nx2=b.x2,ny2=b.y2;
       if(d[0]===0) nx1=x; if(d[0]===1) nx2=x; if(d[1]===0) ny1=y; if(d[1]===1) ny2=y;
@@ -762,6 +778,7 @@ function renderHandles(){
   }
   function end(){ window.removeEventListener('pointermove',onMove); window.removeEventListener('pointerup',end); window.removeEventListener('pointercancel',end);
     if(!rs) return; var st=B.strokes[rs.i];
+    if(rs.h==='pm'&&JSON.stringify(st.p)===JSON.stringify(rs.orig)){rs=null;renderHandles();return;}
     if(st.t==='rect'||st.t==='ellipse'){var b=stBox(st);st.p=[[b.x1,b.y1],[b.x2,b.y2]];} // 翻轉後整理成左上→右下
     rs=null; renderStrokes(); commit(); renderHandles(); }
 })();

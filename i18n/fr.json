@@ -199,5 +199,6 @@
   "線性": "Linéaire",
   "查表": "Recherche",
   "節點": "Nœuds",
-  "點一下放到畫面中間，或直接拖到畫布上。": "Cliquez pour placer au centre de la vue, ou glissez directement sur le canevas."
+  "點一下放到畫面中間，或直接拖到畫布上。": "Cliquez pour placer au centre de la vue, ou glissez directement sur le canevas.",
+  "拖曳彎成曲線，雙擊拉直": "Glisser pour courber, double-clic pour redresser"
 }
