@@ -139,7 +139,7 @@ td.xrow .xb{position:static;visibility:hidden}
 .nodew{position:relative;display:inline-block}
 .np{position:absolute;width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--marker);background:var(--surface);color:var(--marker);font-size:14px;font-weight:700;cursor:pointer;padding:0;align-items:center;justify-content:center;z-index:2}
 .np:hover{background:var(--marker);color:var(--surface);border-style:solid}
-.np.l{left:-20px;bottom:-22px} .np.r{right:-20px;bottom:-22px} .np.nx{right:-28px;top:11px} .np.adj{right:-26px;top:-12px}
+.np.kid{left:13px;bottom:-26px} .np.l{left:-20px;bottom:-22px} .np.r{right:-20px;bottom:-22px} .np.nx{right:-28px;top:11px} .np.adj{right:-26px;top:-12px}
 /* 我的白板 */
 .boardbtn{font-weight:700;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 .lclink{font-size:13px;font-weight:700;color:var(--marker);text-decoration:none;white-space:nowrap}
@@ -302,7 +302,7 @@ table.grid .ax{display:inline-block;min-width:12px;padding:0 2px;border-radius:3
     </div>
     <div class="pbody" id="tab-comp">
       <label for="psearch" class="sr">搜尋元件</label><input type="search" id="psearch" class="psearch" placeholder="搜尋元件">
-      <div class="grp">文字</div><div class="tiles"><button class="pal tile" data-add="title" type="button" data-k="標題"><span class="ic">T</span><span class="tl">標題</span></button><button class="pal tile" data-add="text" type="button" data-k="文字"><span class="ic">t</span><span class="tl">文字</span></button><button class="pal tile" data-add="code" type="button" data-k="程式碼"><span class="ic">{}</span><span class="tl">程式碼</span></button><button class="pal tile" data-add="note" type="button" data-k="便利貼"><span class="ic" style="background:var(--note)">▤</span><span class="tl">便利貼</span></button></div><div class="grp">線性</div><div class="tiles"><button class="pal tile" data-add="array" type="button" data-k="陣列"><span class="ic">[ ]</span><span class="tl">陣列</span></button><button class="pal tile" data-add="pointer" type="button" data-k="指標"><span class="ic">↑i</span><span class="tl">指標</span></button><button class="pal tile" data-add="stack" type="button" data-k="堆疊"><span class="ic">⊔</span><span class="tl">堆疊</span></button><button class="pal tile" data-add="queue" type="button" data-k="佇列"><span class="ic">⇇</span><span class="tl">佇列</span></button></div><div class="grp">查表</div><div class="tiles"><button class="pal tile" data-add="dict" type="button" data-k="字典"><span class="ic">k:v</span><span class="tl">字典</span></button><button class="pal tile" data-add="set" type="button" data-k="集合"><span class="ic">{ }</span><span class="tl">集合</span></button><button class="pal tile" data-add="grid" type="button" data-k="二維陣列"><span class="ic">▦</span><span class="tl">二維陣列</span></button><button class="pal tile" data-add="var" type="button" data-k="變數"><span class="ic">x=</span><span class="tl">變數</span></button></div><div class="grp">節點</div><div class="tiles"><button class="pal tile" data-add="tree" type="button" data-k="樹節點"><span class="ic">●</span><span class="tl">樹節點</span></button><button class="pal tile" data-add="list" type="button" data-k="串列節點"><span class="ic">▭→</span><span class="tl">串列節點</span></button><button class="pal tile" data-add="gnode" type="button" data-k="圖節點"><span class="ic" style="border-color:var(--green)">○</span><span class="tl">圖節點</span></button></div><div class="grp">表格</div><div class="tiles"><button class="pal tile" data-add="steps" type="button" data-k="表格"><span class="ic">≡</span><span class="tl">表格</span></button></div>
+      <div class="grp">文字</div><div class="tiles"><button class="pal tile" data-add="title" type="button" data-k="標題"><span class="ic">T</span><span class="tl">標題</span></button><button class="pal tile" data-add="text" type="button" data-k="文字"><span class="ic">t</span><span class="tl">文字</span></button><button class="pal tile" data-add="code" type="button" data-k="程式碼"><span class="ic">{}</span><span class="tl">程式碼</span></button><button class="pal tile" data-add="note" type="button" data-k="便利貼"><span class="ic" style="background:var(--note)">▤</span><span class="tl">便利貼</span></button></div><div class="grp">線性</div><div class="tiles"><button class="pal tile" data-add="array" type="button" data-k="陣列"><span class="ic">[ ]</span><span class="tl">陣列</span></button><button class="pal tile" data-add="pointer" type="button" data-k="指標"><span class="ic">↑i</span><span class="tl">指標</span></button><button class="pal tile" data-add="stack" type="button" data-k="堆疊"><span class="ic">⊔</span><span class="tl">堆疊</span></button><button class="pal tile" data-add="queue" type="button" data-k="佇列"><span class="ic">⇇</span><span class="tl">佇列</span></button></div><div class="grp">查表</div><div class="tiles"><button class="pal tile" data-add="dict" type="button" data-k="字典"><span class="ic">k:v</span><span class="tl">字典</span></button><button class="pal tile" data-add="set" type="button" data-k="集合"><span class="ic">{ }</span><span class="tl">集合</span></button><button class="pal tile" data-add="grid" type="button" data-k="二維陣列"><span class="ic">▦</span><span class="tl">二維陣列</span></button><button class="pal tile" data-add="var" type="button" data-k="變數"><span class="ic">x=</span><span class="tl">變數</span></button></div><div class="grp">節點</div><div class="tiles"><button class="pal tile" data-add="tree" type="button" data-k="樹節點"><span class="ic">●</span><span class="tl">樹節點</span></button><button class="pal tile" data-add="ntree" type="button" data-k="多叉樹節點 N-ary"><span class="ic">⋔</span><span class="tl">多叉樹節點</span></button><button class="pal tile" data-add="list" type="button" data-k="串列節點"><span class="ic">▭→</span><span class="tl">串列節點</span></button><button class="pal tile" data-add="gnode" type="button" data-k="圖節點"><span class="ic" style="border-color:var(--green)">○</span><span class="tl">圖節點</span></button></div><div class="grp">表格</div><div class="tiles"><button class="pal tile" data-add="steps" type="button" data-k="表格"><span class="ic">≡</span><span class="tl">表格</span></button></div>
       <p class="phint">點一下放到畫面中間，或直接拖到畫布上。</p>
     </div>
   </aside>
@@ -438,7 +438,7 @@ function make(type,x,y){
     set:{name:'',cells:[]},
     grid:{name:'',rows:[['','',''],['','',''],['','','']],hl:[]},
     var:{name:'',value:''},
-    tree:{val:''}, list:{val:''}, gnode:{val:''},
+    tree:{val:''}, ntree:{val:''}, list:{val:''}, gnode:{val:''},
     steps:{cols:[_T('欄 1'),_T('欄 2'),_T('欄 3')],rows:[['','','']],hl:[]}
   }[type];
   for(var k in d) it[k]=clone(d[k]);
@@ -450,7 +450,7 @@ function addItem(type,x,y){
   var it=make(type,x,y); B.items.push(it); sel=it.id; selEdge=null; setTool('select'); renderAll(); commit();
   if(type==='stack'||type==='queue'||type==='set') focusSlot(it,'push'); else if(type==='dict') focusSlot(it,'dk');
   else if(type==='array') goCell(it,0,'all');
-  else if(type==='tree'||type==='list'||type==='gnode') focusVal(it.id);
+  else if(type==='tree'||type==='ntree'||type==='list'||type==='gnode') focusVal(it.id);
   else if(type==='title'||type==='text'||type==='code'||type==='note'){var te=itemsEl.querySelector('[data-id="'+it.id+'"] [data-f="text"]');if(te)te.focus();}
   else if(type==='var'){var ve=itemsEl.querySelector('[data-id="'+it.id+'"] [data-f="name"]');if(ve)ve.focus();}
   else if(type==='pointer'){var pe2=itemsEl.querySelector('[data-id="'+it.id+'"] .pn');if(pe2)pe2.focus();}
@@ -503,6 +503,9 @@ function itemHtml(it){
     case 'tree':
       return '<div class="nodew"><div class="node'+(it.hl?' hl':'')+'"'+(it.bg?' style="background:var(--sw'+it.bg+')"':'')+'><span class="nv" data-f="val" data-ph="?">'+esc(it.val)+'</span></div>'+
         _T('<button class="np l ctl" type="button" data-act="addL" title="加左子節點">＋</button><button class="np r ctl" type="button" data-act="addR" title="加右子節點">＋</button></div>');
+    case 'ntree':
+      return '<div class="nodew"><div class="node'+(it.hl?' hl':'')+'"'+(it.bg?' style="background:var(--sw'+it.bg+')"':'')+'><span class="nv" data-f="val" data-ph="?">'+esc(it.val)+'</span></div>'+
+        _T('<button class="np kid ctl" type="button" data-act="addKid" title="加一個子節點">＋</button></div>');
     case 'list':
       return '<div class="nodew"><div class="node list'+(it.hl?' hl':'')+'"'+(it.bg?' style="background:var(--sw'+it.bg+')"':'')+'><span class="nv" data-f="val" data-ph="?">'+esc(it.val)+_T('</span></div><button class="np nx ctl" type="button" data-act="addNext" title="接下一個">＋</button></div>');
     case 'gnode':
@@ -516,7 +519,7 @@ function itemHtml(it){
   return '';
 }
 function renderItem(it){
-  if((it.type==='tree'||it.type==='list'||it.type==='gnode')&&it.hl){it.bg=it.bg||1;delete it.hl;}
+  if((it.type==='tree'||it.type==='ntree'||it.type==='list'||it.type==='gnode')&&it.hl){it.bg=it.bg||1;delete it.hl;}
   var el=itemsEl.querySelector('[data-id="'+it.id+'"]');
   if(!el){el=document.createElement('div');el.className='it';el.dataset.id=it.id;itemsEl.appendChild(el);}
   el.style.left=it.x+'px'; el.style.top=it.y+'px'; el.style.zIndex=(it.z||0)+1;
@@ -524,7 +527,7 @@ function renderItem(it){
   el.classList.toggle('sel',sel===it.id);
   el.classList.toggle('connsrc',connSrc===it.id);
   el.classList.toggle('msel',msel.indexOf(it.id)>=0);
-  if(it.type==='tree'||it.type==='list'||it.type==='gnode'){var nv=el.querySelector('.nv');nv.contentEditable=it.val===''?'true':'false';}
+  if(it.type==='tree'||it.type==='ntree'||it.type==='list'||it.type==='gnode'){var nv=el.querySelector('.nv');nv.contentEditable=it.val===''?'true':'false';}
   return el;
 }
 function renderAll(){
@@ -644,6 +647,23 @@ function layoutTree(rid){
   var me=pos.filter(function(p){return p.n.id===rid;})[0]; var ox=r.x-me.x*gap, oy=r.y;
   pos.forEach(function(p){p.n.x=Math.round(ox+p.x*gap);p.n.y=Math.round(oy+p.d*lv);});
 }
+// 多叉樹：子節點的邊 side='C'，順序照目前的左右位置
+function kidsOf(id){return B.edges.filter(function(e){return e.from===id&&e.side==='C';}).map(function(e){return byId(e.to);}).filter(Boolean).sort(function(a,b){return a.x-b.x;});}
+function addKid(id){
+  var p=byId(id), ks=kidsOf(id), last=ks[ks.length-1];
+  var c=make('ntree',last?last.x+58:p.x,p.y+80); c.val='';
+  B.items.push(c); addEdge(id,c.id,{dir:false,side:'C'}); layoutNTree(rootOf(id)); sel=c.id; renderAll(); commit();
+  focusVal(c.id);
+}
+function layoutNTree(rid){ // 葉子依序排開，父節點置中在子節點上方
+  var r=byId(rid); if(!r) return; var pos={}, k=0, gap=58, lv=80, seen={};
+  (function walk(id,d){if(seen[id])return;seen[id]=1;var ks=kidsOf(id);
+    if(!ks.length){pos[id]={x:k++,d:d};return;}
+    ks.forEach(function(c){walk(c.id,d+1);});
+    var xs=ks.map(function(c){return pos[c.id]?pos[c.id].x:0;}); pos[id]={x:(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2,d:d};})(rid,0);
+  var ox=r.x-pos[rid].x*gap, oy=r.y;
+  Object.keys(pos).forEach(function(id){var n=byId(id);n.x=Math.round(ox+pos[id].x*gap);n.y=Math.round(oy+pos[id].d*lv);});
+}
 function addNext(id){
   var p=byId(id), nx=B.edges.filter(function(e){return e.from===id;})[0];
   var c=make('list',p.x+100,p.y); c.val='';
@@ -679,7 +699,7 @@ function duplicate(id){
 function fillSwatches(){return _T('<span class="cnt">填充</span><button type="button" class="bgsw none" data-act="sfill" data-v="0" title="不填" aria-label="不填"></button>')+[1,2,3,4,5,6].map(function(n){return '<button type="button" class="bgsw" style="background:var(--sw'+n+')" data-act="sfill" data-v="'+n+_T('" aria-label="填充 ')+n+'"></button>';}).join('')+'<span class="sep2"></span>';}
 function swatches(label){return '<span class="cnt">'+label+_T('</span><button type="button" class="bgsw none" data-act="bg" data-v="0" title="清除底色" aria-label="清除底色"></button>')+
   [1,2,3,4,5,6].map(function(n){return '<button type="button" class="bgsw" style="background:var(--sw'+n+')" data-act="bg" data-v="'+n+_T('" aria-label="底色 ')+n+'"></button>';}).join('')+'<span class="sep2"></span>';}
-var CELLY=['array','string','stack','queue','set','grid','steps','dict'], NODEY=['tree','list','gnode','var'];
+var CELLY=['array','string','stack','queue','set','grid','steps','dict'], NODEY=['tree','ntree','list','gnode','var'];
 function cellKeys(it){
   if(it.cells) return it.cells.map(function(_,i){return String(i);});
   if(it.type==='dict') return [].concat.apply([],it.rows.map(function(_,i){return [i+',0',i+',1'];}));
@@ -709,8 +729,8 @@ function renderToolbar(){
     var lab=NODEY.indexOf(it.type)>=0?_T('底色'):(activeCell&&activeCell.id===it.id?(activeCell.key.indexOf(',')>=0?_T('這格'):_T('第 {n} 格',{n:activeCell.key})):_T('全部格子'));
     h+=swatches(lab);
   }
-  if(it.type==='tree') h+=_T('<button type="button" data-act="tidy">整理這棵樹</button>');
-  if(it.type==='tree'||it.type==='list'||it.type==='gnode') h+='<span class="sep2"></span>';
+  if(it.type==='tree'||it.type==='ntree') h+=_T('<button type="button" data-act="tidy">整理這棵樹</button>');
+  if(it.type==='tree'||it.type==='ntree'||it.type==='list'||it.type==='gnode') h+='<span class="sep2"></span>';
   if(it.type==='array'||it.type==='string') h+=_T('<button type="button" data-act="addPtr" title="加一個指標。Shift＋點格子＝標黃，Alt＋點格子＝變淡">＋指標</button>')+((it.hl||[]).length||(it.done||[]).length?_T('<button type="button" data-act="clearHl">清除標記</button>'):'')+'<span class="sep2"></span>';
   if((it.type==='grid'||it.type==='steps')&&(it.hl||[]).length) h+=_T('<button type="button" data-act="clearHl">清除標記</button><span class="sep2"></span>');
   h+=_T('<button type="button" data-act="zfront" title="移到最上層（⌘⌥]；往上一層 ⌘]）" aria-label="移到最上層">⤒</button><button type="button" data-act="zback" title="移到最下層（⌘⌥[；往下一層 ⌘[）" aria-label="移到最下層">⤓</button><span class="sep2"></span>');
@@ -836,7 +856,8 @@ function act(a,v,i){
     case 'addR': addChild(it.id,'R'); return;
     case 'addNext': addNext(it.id); return;
     case 'addAdj': var c=make('gnode',it.x+110,it.y+(Math.random()*80-40)); c.val=''; B.items.push(c); addEdge(it.id,c.id,{dir:false}); sel=c.id; renderAll(); commit(); focusVal(c.id); return;
-    case 'tidy': layoutTree(rootOf(it.id)); break;
+    case 'addKid': addKid(it.id); return;
+    case 'tidy': if(it.type==='ntree') layoutNTree(rootOf(it.id)); else layoutTree(rootOf(it.id)); break;
     case 'hl': it.hl=!it.hl; break;
     case 'connFrom': setTool('connect'); connSrc=it.id; renderAll(); toast(_T('點另一個元件，連過去')); return;
     case 'color': it.color=+v; break;
@@ -885,7 +906,7 @@ function explode(it,i){
 function buildFromText(it){
   var v=String(it.val||''); if(v.indexOf(',')<0) return false;
   var vals=split(v.replace(/^\[|\]$/g,''));
-  if(it.type==='tree') buildTree(it,vals); else if(it.type==='list') buildList(it,vals); else return false;
+  if(it.type==='tree') buildTree(it,vals); else if(it.type==='ntree') buildNTree(it,vals); else if(it.type==='list') buildList(it,vals); else return false;
   return true;
 }
 function buildTree(root,vals){
@@ -896,6 +917,18 @@ function buildTree(root,vals){
   while(q.length&&i<vals.length){var p=q.shift();
     ['L','R'].forEach(function(s){if(i>=vals.length)return;var v=vals[i++];if(v==='null'||v==='None'||v==='#')return;var c=make('tree',p.x,p.y+80);c.val=v;B.items.push(c);addEdge(p.id,c.id,{dir:false,side:s});q.push(c);});}
   layoutTree(root.id); renderAll(); commit();
+}
+function buildNTree(root,vals){
+  if(!vals.length) return;
+  var isNull=function(v){return v==='null'||v==='None'||v==='#';};
+  var kill=[]; (function walk(id){kidsOf(id).forEach(function(c){if(kill.indexOf(c.id)<0){kill.push(c.id);walk(c.id);}});})(root.id);
+  B.items=B.items.filter(function(x){return kill.indexOf(x.id)<0;}); B.edges=B.edges.filter(function(e){return kill.indexOf(e.from)<0&&kill.indexOf(e.to)<0;});
+  root.val=vals[0]; var q=[root], i=1, x0=root.x;
+  if(i<vals.length&&isNull(vals[i])) i++; else q=[root]; // LeetCode 格式：根後面先接一個 null；沒有的話就當成根的子節點
+  while(q.length&&i<vals.length){var p=q.shift();
+    while(i<vals.length&&!isNull(vals[i])){var c=make('ntree',x0+(i*58),p.y+80);c.val=vals[i++];B.items.push(c);addEdge(p.id,c.id,{dir:false,side:'C'});q.push(c);}
+    i++;}
+  layoutNTree(root.id); renderAll(); commit();
 }
 function buildList(head,vals){
   if(!vals.length) return;
@@ -1031,6 +1064,7 @@ board.addEventListener('pointerdown',function(e){
     var und=a&&b&&a.type==='gnode'&&b.type==='gnode'?false:true;
     var side=null;
     if(a&&b&&a.type==='tree'&&b.type==='tree'){side=!childOf(a.id,'L')?'L':!childOf(a.id,'R')?'R':null; und=false;}
+    if(a&&b&&a.type==='ntree'&&b.type==='ntree'&&!B.edges.some(function(x){return x.to===b.id&&x.side==='C';})){side='C'; und=false;}
     addEdge(connSrc,id,{dir:und,side:side}); connSrc=null; setTool('select'); sel=null; renderAll(); commit(); return;
   }
   var stEl=!itEl&&e.target.closest&&e.target.closest('.stroke[data-s]');
@@ -1348,7 +1382,7 @@ function place(list,edges){ // list: [type, dx, dy, props]
   list.forEach(function(d){var it=make(d[0],ox+d[1],oy+d[2]);for(var k in (d[3]||{}))it[k]=d[3][k];B.items.push(it);ids.push(it);});
   (edges||[]).forEach(function(e){addEdge(ids[e[0]].id,ids[e[1]].id,{dir:e[2]!==false,side:e[3]||null});});
   sel=null; renderAll();
-  ids.forEach(function(it){if(it.type==='tree'&&!B.edges.some(function(e){return e.to===it.id&&e.side;}))layoutTree(it.id);});
+  ids.forEach(function(it){if((it.type==='tree'||it.type==='ntree')&&!B.edges.some(function(e){return e.to===it.id&&e.side;}))(it.type==='ntree'?layoutNTree:layoutTree)(it.id);});
   // 指標吸附
   ids.filter(function(it){return it.type==='pointer'&&it.snap!=null;}).forEach(function(p){var arr=ids[p.snap.a];var cel=itemsEl.querySelectorAll('[data-id="'+arr.id+'"] .cell')[p.snap.i];delete p.snap;if(cel)snapPointer(p,cel);});
   renderAll(); commit();
