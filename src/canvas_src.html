@@ -289,6 +289,10 @@ table.steps th.xh span[data-h]{display:inline-block;min-width:20px;padding:0 2px
 table.grid th.axis{font-family:var(--mono);font-size:12px;color:var(--marker);font-weight:700;text-align:left;padding:0 4px 2px;white-space:nowrap}
 table.grid th.rax{text-align:center;vertical-align:bottom}
 table.grid .ax{display:inline-block;min-width:12px;padding:0 2px;border-radius:3px}
+table.grid th.lab{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--purple);padding:0 6px;min-width:20px;height:24px;border:0;text-align:center}
+table.grid td+th.lab,table.grid th.rlab.lab{text-align:right;padding-right:8px}
+table.grid th.lab:empty::before{content:attr(data-ph);color:var(--ink-3);font-weight:400}
+.it:not(.sel) table.grid th.lab:empty::before{content:none}
 .langrow{display:flex;align-items:center;gap:6px;padding:0 6px;color:var(--ui-dim)}
 .langsel{border:1px solid var(--panel-line);background:var(--panel);color:var(--ui-text);border-radius:6px;padding:3px 6px;font-size:12px;cursor:pointer;max-width:100%}
 </style>
@@ -493,10 +497,13 @@ function itemHtml(it){
         it.cells.map(function(c,i){return '<span class="chipw">'+XB('delCell',i)+'<span class="chip"'+BG(it,i)+' contenteditable="true" spellcheck="false" data-c="'+i+'">'+esc(c)+'</span></span>';}).join('')+
         _T('<span class="chip slot ctl" contenteditable="true" spellcheck="false" data-slot="push" data-ph="＋ 加入"></span>')+(it.cells.length?'':_T('<span class="empty">（空的）</span>'))+'</div>';
     case 'grid':
-      var cols=it.rows[0]?it.rows[0].length:0;
-      return '<div class="grip">⠿ '+nameHtml(it)+_T('<span>二維陣列</span></div><div class="gwrap"><table class="grid"><tr><th></th><th class="axis" colspan="')+Math.max(1,cols)+_T('"><span class="ax" contenteditable="true" spellcheck="false" data-f="cl" data-ph="欄">')+esc(it.colLabel||'')+_T('</span> →</th></tr><tr><th class="axis rax"><span class="ax" contenteditable="true" spellcheck="false" data-f="rl" data-ph="列">')+esc(it.rowLabel||'')+'</span> ↓</th>'+
+      var cols=it.rows[0]?it.rows[0].length:0, ch=it.ch||[], rh=it.rh||[];
+      var hasC=ch.some(function(x){return x;}), hasR=rh.some(function(x){return x;}), rlc=hasR?'':' ctl'; // 沒填名稱的那一排只在選取時出現
+      return '<div class="grip">⠿ '+nameHtml(it)+_T('<span>二維陣列</span></div><div class="gwrap"><table class="grid"><tr><th></th><th class="rlab'+rlc+'"></th><th class="axis" colspan="')+Math.max(1,cols)+_T('"><span class="ax" contenteditable="true" spellcheck="false" data-f="cl" data-ph="欄">')+esc(it.colLabel||'')+_T('</span> →</th></tr><tr><th class="axis rax"><span class="ax" contenteditable="true" spellcheck="false" data-f="rl" data-ph="列">')+esc(it.rowLabel||'')+'</span> ↓</th><th class="rlab'+rlc+'"></th>'+
         Array.apply(null,{length:cols}).map(function(_,j){return '<th class="xh">'+j+'<button class="xb ctl" type="button" data-act="delCol" data-i="'+j+'" aria-label="'+_T('刪除第 {n} 欄',{n:j})+'">×</button></th>';}).join('')+'</tr>'+
+        '<tr class="clabs'+(hasC?'':' ctl')+'"><th></th><th class="rlab'+rlc+'"></th>'+Array.apply(null,{length:cols}).map(function(_,j){return '<th class="lab" contenteditable="true" spellcheck="false" data-lc="'+j+'" data-ph="·" title="'+_T('欄位名稱（可貼上一串，例如 abcde）')+'">'+esc(ch[j]||'')+'</th>';}).join('')+'</tr>'+
         it.rows.map(function(r,i){return '<tr><th class="xh">'+i+'<button class="xb ctl" type="button" data-act="delRow" data-i="'+i+'" aria-label="'+_T('刪除第 {n} 列',{n:i})+'">×</button></th>'+
+          '<th class="lab rlab'+rlc+'" contenteditable="true" spellcheck="false" data-lr="'+i+'" data-ph="·" title="'+_T('列名稱（可貼上一串，例如 ace）')+'">'+esc(rh[i]||'')+'</th>'+
           r.map(function(c,j){return '<td class="'+((it.hl||[]).indexOf(i+','+j)>=0?'hl':'')+'"'+BG(it,i+','+j)+' contenteditable="true" spellcheck="false" data-r="'+i+'" data-k="'+j+'">'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+
         _T('</table><button class="addcol ctl" type="button" data-act="addCol" aria-label="加一欄">＋</button><button class="addrow ctl" type="button" data-act="addRow" aria-label="加一列">＋ 列</button></div>');
     case 'var': return '<div class="varbox"'+(it.bg?' style="background:var(--sw'+it.bg+')"':'')+_T('><span class="grip" style="padding:0">⠿</span><span class="vn" contenteditable="true" spellcheck="false" data-f="name" data-ph="名稱">')+esc(it.name)+_T('</span>=<span class="vv" contenteditable="true" spellcheck="false" data-f="value" data-ph="值">')+esc(it.value)+'</span></div>';
@@ -844,10 +851,10 @@ function act(a,v,i){
       var names=['i','j','left','right','k'], used=B.items.filter(function(x){return x.type==='pointer';}).map(function(x){return x.name;});
       p.name=names.filter(function(n){return used.indexOf(n)<0;})[0]||'p'; p.color=(used.length%4)+1;
       B.items.push(p); sel=p.id; renderAll(); var el=itemsEl.querySelector('[data-id="'+it.id+'"] .cell'); if(el) snapPointer(p,el); renderAll(); commit(); return;
-    case 'delRow': it.rows.splice(+i,1); if(it.hl) it.hl=it.hl.filter(function(k){return +k.split(',')[0]!==+i;}); break;
+    case 'delRow': it.rows.splice(+i,1); if(it.rh) it.rh.splice(+i,1); if(it.hl) it.hl=it.hl.filter(function(k){return +k.split(',')[0]!==+i;}); break;
     case 'addRow': it.rows.push(it.rows[0]?it.rows[0].map(function(){return '';}):['']); break;
     case 'addCol': it.rows.forEach(function(r){r.push('');}); if(it.cols) it.cols.push(_T('欄')); break;
-    case 'delCol': if((it.rows[0]||it.cols||[]).length<=1) return; it.rows.forEach(function(r){r.splice(+i,1);}); if(it.cols) it.cols.splice(+i,1);
+    case 'delCol': if((it.rows[0]||it.cols||[]).length<=1) return; it.rows.forEach(function(r){r.splice(+i,1);}); if(it.ch) it.ch.splice(+i,1); if(it.cols) it.cols.splice(+i,1);
       if(it.hl) it.hl=it.hl.filter(function(k){return +k.split(',')[1]!==+i;}).map(function(k){var q=k.split(',');return +q[1]>+i?q[0]+','+(+q[1]-1):k;});
       if(it.cbg){var nb={};Object.keys(it.cbg).forEach(function(k){var q=k.split(','),c=+q[1];if(c<+i)nb[k]=it.cbg[k];else if(c>+i)nb[q[0]+','+(c-1)]=it.cbg[k];});it.cbg=nb;}
       break;
@@ -1259,6 +1266,8 @@ world.addEventListener('input',function(e){
       var chars=v.split(''); if(chars.length>1){spill(it,ci,chars);return;} it.cells[ci]=v; commit(); nextCell(it,ci); return; }
     it.cells[ci]=v;
   }
+  else if(t.dataset.lc!=null) (it.ch=it.ch||[])[+t.dataset.lc]=v.replace(/\n/g,'');
+  else if(t.dataset.lr!=null) (it.rh=it.rh||[])[+t.dataset.lr]=v.replace(/\n/g,'');
   else if(t.dataset.h!=null) it.cols[+t.dataset.h]=v.replace(/\n/g,'');
   else if(t.dataset.r!=null) it.rows[+t.dataset.r][+t.dataset.k]=v.replace(/\n/g,'');
   renderEdges(); placeToolbar();
@@ -1279,6 +1288,32 @@ function takeSlot(t){ // 把推入／加入格裡打的字收進元件
 world.addEventListener('compositionend',function(e){ // 中文輸入法選完字才跳格
   var t=e.target, ie=t.closest&&t.closest('.it'), it=ie&&byId(ie.dataset.id);
   if(it&&it.type==='string'&&t.dataset.c!=null){var v=t.innerText.replace(/\n/g,''),ci=+t.dataset.c;if(v.length>1)spill(it,ci,v.split(''));else if(v.length===1){it.cells[ci]=v;commit();nextCell(it,ci);}}
+});
+function labSpill(it,axis,k,parts){ // 二維陣列的欄／列名稱：一個字一格，不夠就加欄／列
+  var key=axis==='c'?'ch':'rh', arr=it[key]=it[key]||[];
+  if(axis==='c'){while((it.rows[0]||[]).length<k+parts.length) it.rows.forEach(function(r){r.push('');});}
+  else{while(it.rows.length<k+parts.length) it.rows.push((it.rows[0]||['']).map(function(){return '';}));}
+  parts.forEach(function(p,n){arr[k+n]=p;});
+  renderItem(it); renderEdges(); placeToolbar(); commit();
+}
+function labVis(it,el){ // 有填名稱的那一排一直顯示；全空就只在選取時出現
+  var hasC=(it.ch||[]).some(function(x){return x;}), hasR=(it.rh||[]).some(function(x){return x;});
+  var cr=el.querySelector('tr.clabs'); if(cr) cr.classList.toggle('ctl',!hasC);
+  [].forEach.call(el.querySelectorAll('th.rlab'),function(x){x.classList.toggle('ctl',!hasR);});
+}
+function labParts(txt){txt=txt.trim().replace(/^\[|\]$/g,'').replace(/^["']|["']$/g,'');return /[\s,]/.test(txt)?txt.split(/[\s,]+/).map(function(x){return x.replace(/^["']|["']$/g,'');}).filter(Boolean):txt.split('');}
+world.addEventListener('paste',function(e){
+  var t=e.target, ie=t.closest&&t.closest('.it'), it=ie&&byId(ie.dataset.id);
+  if(!it||(t.dataset.lc==null&&t.dataset.lr==null)) return;
+  var parts=labParts((e.clipboardData||window.clipboardData).getData('text')); if(parts.length<2) return;
+  e.preventDefault(); labSpill(it,t.dataset.lc!=null?'c':'r',+(t.dataset.lc!=null?t.dataset.lc:t.dataset.lr),parts);
+});
+world.addEventListener('focusout',function(e){ // 打「a,c,e」離開時也展開
+  var t=e.target, ie=t.closest&&t.closest('.it'), it=ie&&byId(ie.dataset.id);
+  if(!it||(t.dataset.lc==null&&t.dataset.lr==null)) return;
+  var v=t.innerText.replace(/\n/g,''); if(!/[\s,]/.test(v.trim())){labVis(it,ie);commit();return;}
+  var parts=labParts(v); if(parts.length<2) return;
+  setTimeout(function(){labSpill(it,t.dataset.lc!=null?'c':'r',+(t.dataset.lc!=null?t.dataset.lc:t.dataset.lr),parts);},0);
 });
 world.addEventListener('paste',function(e){ // 貼上一串 → 展開成好幾格
   var t=e.target, ie=t.closest&&t.closest('.it'), it=ie&&byId(ie.dataset.id);

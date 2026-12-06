@@ -203,5 +203,7 @@
   "拖曳彎成曲線，雙擊拉直": "Glisser pour courber, double-clic pour redresser",
   "拖曳調整大小": "Glisser pour redimensionner",
   "多叉樹節點": "Nœud d’arbre N-aire",
-  "加一個子節點": "Ajouter un enfant"
+  "加一個子節點": "Ajouter un enfant",
+  "欄位名稱（可貼上一串，例如 abcde）": "Nom de colonne (collez une chaîne comme abcde pour en remplir plusieurs)",
+  "列名稱（可貼上一串，例如 ace）": "Nom de ligne (collez une chaîne comme ace pour en remplir plusieurs)"
 }
