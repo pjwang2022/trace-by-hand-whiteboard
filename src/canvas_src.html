@@ -561,12 +561,23 @@ function trim(b,tx,ty){
 }
 function renderEdges(){
   var g=$('edges'), h='';
+  var directions=new Set(B.edges.map(function(e){return JSON.stringify([e.from,e.to]);}));
   B.edges.forEach(function(e){
     var a=box(e.from), b=box(e.to); if(!a||!b) return;
     var p=trim(a,b.cx,b.cy), q=trim(b,a.cx,a.cy);
     var d='M'+p.x+','+p.y+' L'+q.x+','+q.y;
+    var mx=(p.x+q.x)/2, my=(p.y+q.y)/2;
+    var dx=b.cx-a.cx, dy=b.cy-a.cy, distance=Math.hypot(dx,dy);
+    if(distance>0&&directions.has(JSON.stringify([e.to,e.from]))){
+      // Reversing direction reverses the normal, placing reciprocal edges on opposite sides.
+      var bend=Math.min(64,Math.max(24,distance*0.2));
+      var cx=(a.cx+b.cx)/2-dy/distance*bend, cy=(a.cy+b.cy)/2+dx/distance*bend;
+      p=trim(a,cx,cy); q=trim(b,cx,cy);
+      d='M'+p.x+','+p.y+' Q'+cx+','+cy+' '+q.x+','+q.y;
+      mx=(p.x+2*cx+q.x)/4; my=(p.y+2*cy+q.y)/4;
+    }
     h+='<g data-e="'+e.id+'" style="color:var(--ink-2)"><path class="hit" d="'+d+'"/><path class="edge'+(selEdge===e.id?' sel':'')+'" d="'+d+'"'+(e.dir?' marker-end="url(#ah)"':'')+'/></g>';
-    e._mx=(p.x+q.x)/2; e._my=(p.y+q.y)/2;
+    e._mx=mx; e._my=my;
   });
   g.innerHTML=h;
   var L=$('labels'), keep=document.activeElement&&document.activeElement.classList.contains('elabel')?document.activeElement.dataset.e:null;
